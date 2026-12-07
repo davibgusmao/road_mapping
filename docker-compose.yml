@@ -1,0 +1,89 @@
+services:
+  postgres:
+    image: postgis/postgis:16-3.4
+    container_name: road_mapping_postgis
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-roadmap}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-roadmap_dev}
+      POSTGRES_DB: ${POSTGRES_DB:-road_mapping}
+    ports:
+      - "${POSTGRES_BIND_HOST:-127.0.0.1}:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgis_data:/var/lib/postgresql/data
+      - ./infra/init_db.sql:/docker-entrypoint-initdb.d/01_init_db.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-roadmap} -d ${POSTGRES_DB:-road_mapping}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    networks:
+      - road_mapping_net
+
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: road_mapping_qdrant
+    restart: unless-stopped
+    ports:
+      - "${QDRANT_BIND_HOST:-127.0.0.1}:${QDRANT_PORT:-6333}:6333"
+    volumes:
+      - qdrant_data:/qdrant/storage
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/6333 && echo -e \"GET /healthz HTTP/1.1\\r\\nHost: localhost\\r\\nConnection: close\\r\\n\\r\\n\" >&3 && grep -q \"200 OK\" <&3'"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    networks:
+      - road_mapping_net
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: road_mapping_backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      qdrant:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-roadmap}:${POSTGRES_PASSWORD:-roadmap_dev}@postgres:5432/${POSTGRES_DB:-road_mapping}
+      QDRANT_URL: http://qdrant:6333
+      DATA_DIR: /app/data
+      EMBEDDING_DEVICE: ${EMBEDDING_DEVICE:-cpu}
+      VISUAL_MODEL_ID: ${VISUAL_MODEL_ID:-google/siglip2-base-patch16-384}
+      TEXT_MODEL_ID: ${TEXT_MODEL_ID:-BAAI/bge-m3}
+    ports:
+      - "${BACKEND_BIND_HOST:-127.0.0.1}:${BACKEND_PORT:-8000}:8000"
+    volumes:
+      - ${DATA_HOST_DIR:-./data}:/app/data
+      - hf_cache:/root/.cache/huggingface
+    networks:
+      - road_mapping_net
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE_URL: ""
+    container_name: road_mapping_frontend
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "${HTTP_PORT:-80}:80"
+    networks:
+      - road_mapping_net
+
+volumes:
+  postgis_data:
+  qdrant_data:
+  hf_cache:
+
+networks:
+  road_mapping_net:
+    driver: bridge
+

@@ -1,0 +1,44 @@
+# OS / Editor
+.DS_Store
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Node / Frontend
+node_modules/
+frontend/.next/
+frontend/dist/
+frontend/.vite/
+
+# Local media, raw captures, model weights, and generated reports
+data/
+360_080/
+*.JPG
+*.jpg
+*.mp4
+*.360
+*.pt
+*.pth
+*.safetensors
+*.gguf
+*.onnx
+*.pdf
+
+# Permitir mídias otimizadas da demo estática (GitHub Pages)
+!frontend/public/demo-data/
+!frontend/public/demo-data/**
+!frontend/public/demo-data/**/*.jpg
+!frontend/public/demo-data/**/*.JPG
+
+# Segredos / Env
+.env
+.env.local
+!frontend/.env.demo

@@ -1,0 +1,1 @@
+{"root":["./src/App.tsx","./src/api.ts","./src/main.tsx","./src/staticDemoApi.ts","./src/types.ts","./src/vite-env.d.ts","./src/components/ExplorerWorkspace.tsx","./src/components/MapWorkspace.tsx","./src/components/Panorama360.tsx","./src/components/ReportWorkspace.tsx","./src/components/SearchWorkspace.tsx"],"version":"5.9.3"}

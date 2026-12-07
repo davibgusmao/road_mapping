@@ -1,0 +1,11 @@
+occ_code,km_offset_m,lat,lon,category_group,category_dnit,subcategory_code,severity,confidence,distance_m,est_width_m,est_length_m,est_area_m2,ocr_text,sign_condition,frame_filename,view_type,description_pt
+OCC-0003,0.0,-15.581872,-47.531042,pavimento,trinca_isolada,,medium,0.74,6.16,0.275,1.916,0.591,,,GSAD1021.JPG,rear,Detecção de trinca isolada no pavimento.
+OCC-0001,4.04,-15.581865,-47.530906,pavimento,trinca_isolada,,medium,0.707,8.32,0.79,6.862,2.804,,,GSAD1023.JPG,front,Detecção de trinca isolada no pavimento.
+OCC-0005,169.02,-15.58183,-47.529362,pavimento,trinca_isolada,,medium,0.324,6.19,0.855,1.091,0.302,,,GSAD1030.JPG,left,Detecção de trinca isolada no pavimento.
+OCC-0012,169.02,-15.58183,-47.529353,seguranca_imediata,objeto_caido,,medium,0.301,6.97,0.209,1.661,0.403,,,GSAD1030.JPG,front,Objeto caiu na pista.
+OCC-0023,246.49,-15.581889,-47.528552,sinalizacao_vertical,placa_regulamentacao,R-19 limite de velocidade circular fundo branco e borda vermelha,medium,0.924,14.83,0.852,0.834,0.557,80,integra,GSAD1032.JPG,right,Placa de limite de velocidade circular com número 80.
+OCC-0015,833.26,-15.581915,-47.52305,seguranca_imediata,objeto_caido,,high,0.351,18.92,5.64,11.923,15.0,,,GSAD1046.JPG,front,Objeto caiu na pista.
+OCC-0014,880.09,-15.581895,-47.522847,seguranca_imediata,objeto_caido,,medium,0.314,10.32,2.523,5.283,11.187,,,GSAD1047.JPG,rear,Objeto caiu na pista.
+OCC-0017,925.69,-15.581893,-47.52213,seguranca_imediata,objeto_caido,,high,0.343,23.86,2.909,11.255,13.189,,,GSAD1048.JPG,front,Objeto caiu na pista.
+OCC-0002,1251.87,-15.581831,-47.519373,pavimento,trinca_isolada,,medium,0.687,7.39,0.494,6.493,4.599,,,GSAD1055.JPG,rear,Detecção de trinca isolada no pavimento.
+OCC-0007,1251.87,-15.581815,-47.519222,pavimento,trinca_isolada,,medium,0.41,7.47,0.841,1.394,0.292,,,GSAD1055.JPG,left,Detecção de trinca isolada no pavimento.

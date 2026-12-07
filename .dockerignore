@@ -1,0 +1,42 @@
+.git
+.gitignore
+.DS_Store
+.vscode
+.idea
+
+# Ambientes virtuais e caches Python
+.venv
+.venv-*
+venv
+venv-*
+__pycache__
+*.py[cod]
+.pytest_cache
+.ruff_cache
+
+# Dependências e builds locais do frontend (instalados limpos dentro do Docker)
+frontend/node_modules
+frontend/dist
+frontend/.vite
+frontend/.env
+frontend/.env.local
+
+# Mídias, dados processados, amostras e pesos (montados via volume em runtime)
+data
+360_080
+planejamento_fortaleza_lixo
+*.JPG
+*.jpg
+*.mp4
+*.360
+*.pt
+*.pth
+*.safetensors
+*.gguf
+*.onnx
+*.pdf
+
+# Segredos locais
+.env
+.env.local
+
